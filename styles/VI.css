@@ -367,6 +367,25 @@ kbd{font:10px var(--mono);letter-spacing:0;text-transform:none;border:1px solid 
 .copy-label{font:10px var(--deco);letter-spacing:.18em;text-transform:uppercase}
 .copy-email:hover{color:var(--hot)}
 
+/* ---------- things i've made ---------- */
+
+/* A live card turned on its side: words on the left, a window of the launcher
+   leaning in from the right and cut off by the card's own edge. */
+.made{margin-top:34px}
+.launcher-card{min-height:148px;justify-content:center;color:inherit;text-decoration:none;background-image:linear-gradient(110deg,#a98be04d,#5fb4dc24)}
+body.sunset .launcher-card{background-image:linear-gradient(110deg,#8d6be070,#1b3f6aa6)}
+.launcher-copy{width:47%}
+.launcher-card h3{line-height:0}
+.launcher-card h3 img{width:138px;max-width:100%;height:auto;filter:drop-shadow(0 3px 8px #05081f59)}
+.launcher-card .live-description{margin-top:9px;color:var(--muted)}
+.launcher-go{display:inline-flex;align-items:center;gap:7px;margin-top:11px;font:700 10px/1.4 var(--deco);letter-spacing:.13em;text-transform:uppercase;color:var(--pink);transition:color .2s}
+.launcher-go .icon{width:10px;height:10px;transition:transform .25s}
+.launcher-card>.launcher-shot{position:absolute;z-index:0;left:52%;top:20px;width:300px;height:auto;border-radius:8px;box-shadow:0 0 0 1px var(--card-line),0 14px 30px #05081f73;transform:rotate(-4deg);transform-origin:0 0;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+.launcher-card:hover .launcher-shot{transform:translate(-6px,-5px) rotate(-2deg)}
+.launcher-card:focus-visible{border-radius:13px}
+.launcher-card:hover .launcher-go{color:var(--hot)}
+.launcher-card:hover .launcher-go .icon{transform:translate(2px,-2px)}
+
 /* ---------- interests ---------- */
 
 .interests{margin-top:34px}
@@ -608,7 +627,7 @@ html.ul-hold .entrance,html.ul-hold .reveal.visible{animation-play-state:paused}
   .socials .icon{width:17px;height:17px}
   .email{font-size:11px}
   .copy-label{display:block}
-  .interests{margin-top:32px}
+  .interests,.made{margin-top:32px}
   .interest-list span{font-size:10px}
   .now-column{padding-top:0}
   .local-clock{padding-bottom:22px;margin-bottom:25px}
