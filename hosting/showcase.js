@@ -11,16 +11,24 @@
   const SWITCH = 300;             // ms for the next page to come in
   const PAGE = [259, 0];          // left and top of the part of the window that changes with the page
   const TABS = 240;               // top of the part that changes between two tabs of a server
-  const DEEPER = ['console', 'players', 'mods', 'backups', 'schedules'];
+  const DEEPER = ['console', 'players', 'mods', 'backups', 'schedules', 'launcher'];
   const MAX_CURSOR = 32, MAX_PAN = 10;
 
   // ---- Clickable areas, in screenshot pixels: x, y, width, height, radius ----
   const NAV = Object.fromEntries(Object.entries({
     home: 138, creative: 186, modded: 233, old: 280, smp: 328, users: 416, ports: 464, addresses: 511, history: 559, application: 606,
   }).map(([name, y]) => [name, [13, y, 231, 43, 8]]));
+  // Unlucky Launcher has a sidebar and a title bar of its own
+  const LAUNCHER = {
+    page: [224, 52],
+    nav: { java: [12, 117, 201, 34, 6], servers: [12, 415, 201, 34, 6], wardrobe: [12, 685, 201, 32, 6] },
+  };
   const server = [[290, 189, 99, 43, 8], [394, 189, 93, 43, 8], [492, 189, 115, 43, 8], [612, 189, 78, 43, 8], [695, 189, 71, 43, 8],
     [771, 189, 102, 43, 8], [877, 189, 117, 43, 8], [998, 189, 101, 43, 8], [1126, 52, 120, 43, 8], [1255, 52, 99, 43, 8]];
   const HITS = {
+    'launcher-java': [[469, 485, 32, 32, 16], [1303, 398, 32, 32, 16]],
+    launcher: [[984, 101, 150, 44, 8], [1142, 101, 113, 44, 8], [1263, 101, 93, 44, 8], [255, 203, 104, 32, 6], [364, 203, 99, 32, 6],
+      [593, 203, 118, 32, 6], [718, 203, 75, 32, 6], [799, 203, 109, 32, 6], [912, 203, 119, 32, 6], [1240, 197, 116, 44, 8]],
     home: [[303, 234, 150, 43, 8], [461, 234, 150, 43, 8], [665, 234, 150, 43, 8], [824, 234, 150, 43, 8], [1028, 234, 150, 43, 8],
       [1186, 234, 150, 43, 8], [303, 490, 150, 43, 8], [461, 490, 150, 43, 8], [1202, 30, 152, 43, 8]],
     console: [...server, [294, 264, 766, 43, 8], [1307, 639, 44, 44, 8]],
@@ -53,6 +61,14 @@
       ['move', 936, 211, 950], ['wait', 120], ['click', 'schedules'], ['wait', 500],
       ['move', 1173, 460, 750], ['wait', 400], ['move', 1173, 555, 380], ['wait', 600], ['move', 1244, 298, 600], ['wait', 750],
       ['move', 822, 211, 750], ['wait', 120], ['click', 'backups'], ['wait', 350], ['move', 700, 560, 800], ['wait', 300],
+    ] },
+    launcher: { ...LAUNCHER, start: 'launcher-java', at: [470, 610], steps: [
+      ['wait', 600], ['move', 88, 433, 750], ['wait', 120], ['click', 'launcher'], ['wait', 500],
+      ['move', 620, 480, 850], ['wait', 600], ['move', 1085, 420, 750], ['wait', 700],
+      ['move', 852, 220, 700], ['wait', 300], ['move', 652, 220, 380], ['wait', 300], ['move', 412, 220, 400], ['wait', 300], ['move', 306, 220, 300], ['wait', 600],
+      ['move', 1310, 125, 1000], ['wait', 450], ['move', 1198, 125, 350], ['wait', 450], ['move', 1060, 125, 350], ['wait', 300], ['click'], ['wait', 1200],
+      ['move', 78, 135, 1100], ['wait', 120], ['click', 'launcher-java'], ['wait', 350],
+      ['move', 470, 610, 750], ['wait', 300],
     ] },
     friends: { start: 'players', at: [760, 640], steps: [
       ['wait', 700], ['move', 329, 624, 850], ['wait', 750], ['move', 620, 420, 800], ['wait', 700],
@@ -138,6 +154,7 @@
 
   function mount(root) {
     const scene = SCENES[root.dataset.showcase], s = compile(scene);
+    const nav = Object.values(scene.nav || NAV), area = scene.page || PAGE;
     const canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
     const g = canvas.getContext('2d', { alpha: false });
@@ -180,7 +197,7 @@
 
       // Hover states ease in and out
       let settling = false;
-      const hits = [...Object.values(NAV), ...(HITS[now.name] || [])];
+      const hits = [...nav, ...(HITS[now.name] || [])];
       for (const r of new Set([...hits, ...glow.keys()])) {
         const inside = hits.includes(r) && point[0] >= r[0] && point[0] <= r[0] + r[2] && point[1] >= r[1] && point[1] <= r[1] + r[3];
         const old = glow.get(r) || 0, next = clamp(old + (inside ? dt : -dt) / 110, 0, 1);
@@ -201,12 +218,12 @@
         const before = s.pages[i - 1].name, rest = (1 - change) ** 4;
         const side = DEEPER.includes(now.name) - DEEPER.includes(before);
         const dx = 28 * side * rest, dy = side ? 0 : 20 * rest;
-        const top = DEEPER.includes(now.name) && !side ? TABS : PAGE[1];
+        const top = DEEPER.includes(now.name) && !side ? TABS : area[1];
         pg.globalAlpha = 1; pg.drawImage(shots[before], 0, 0);
         pg.globalAlpha = 1 - (1 - change) ** 3;
-        pg.save(); pg.beginPath(); pg.rect(0, 0, W, top); pg.rect(0, top, PAGE[0], H); pg.clip();
+        pg.save(); pg.beginPath(); pg.rect(0, 0, W, top); pg.rect(0, top, area[0], H); pg.clip();
         pg.drawImage(source, 0, 0); pg.restore();
-        pg.save(); pg.beginPath(); pg.rect(PAGE[0], top, W, H); pg.clip();
+        pg.save(); pg.beginPath(); pg.rect(area[0], top, W, H); pg.clip();
         pg.drawImage(source, dx, dy); pg.restore();
         source = page;
       }
