@@ -374,6 +374,7 @@ kbd{font:10px var(--mono);letter-spacing:0;text-transform:none;border:1px solid 
 .made{margin-top:34px}
 .launcher-card{min-height:148px;justify-content:center;color:inherit;text-decoration:none;background-image:linear-gradient(110deg,#a98be04d,#5fb4dc24)}
 body.sunset .launcher-card{background-image:linear-gradient(110deg,#8d6be070,#1b3f6aa6)}
+.launcher-card+.launcher-card{margin-top:14px}
 .launcher-copy{width:47%}
 .launcher-card h3{line-height:0}
 .launcher-card h3 img{width:138px;max-width:100%;height:auto;filter:drop-shadow(0 3px 8px #05081f59)}

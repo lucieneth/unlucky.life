@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlucky Hosting</title>
+<meta name="description" content="Run Minecraft servers for your friends on your own machine and manage them from a clean web page. Free and open source.">
+<meta name="theme-color" content="#0c1122">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unlucky Hosting">
+<meta property="og:description" content="Minecraft servers for your friends, on your own machine. Free and open source.">
+<meta property="og:image" content="https://unlucky.life/hosting/assets/og.jpg">
+<meta property="og:url" content="https://unlucky.life/hosting/">
+<link rel="canonical" href="https://unlucky.life/hosting/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/fonts/monocraft-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#top"><img src="assets/logo.webp" width="640" height="241" alt="Unlucky Hosting"></a>
+    <nav aria-label="Main">
+      <a href="#mods">Mods</a>
+      <a href="#backups">Backups</a>
+      <a href="#friends">Friends</a>
+      <a href="#questions">Questions</a>
+      <a href="/launcher/">Launcher</a>
+      <a href="https://github.com/lucieneth/unlucky-hosting">GitHub</a>
+      <a href="https://discord.com/invite/gbsmnt">Discord</a>
+    </nav>
+    <a class="button" href="#install">Install</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="scenery"></div>
+    <canvas class="snow" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1>Minecraft servers on your own machine</h1>
+      <p class="lead">Pick Vanilla, Paper, Fabric or another kind of server and press one button. Unlucky Hosting downloads the server and the right Java, and you manage it all from a web page.</p>
+      <div class="actions">
+        <a class="button" href="#install">Install with Docker</a>
+        <a class="button quiet" href="https://github.com/lucieneth/unlucky-hosting">View on GitHub</a>
+      </div>
+      <p class="fine"><span data-release>Version 0.1.0</span>. Free and open source.</p>
+
+      <div class="showcase" data-showcase="tour">
+        <img src="assets/shots/home.jpg" width="1380" height="830" fetchpriority="high" alt="The home page with a card for each of four Minecraft servers, showing its state, players and one main button">
+        <button type="button" hidden aria-label="Pause animation"></button>
+      </div>
+    </div>
+  </div>
+
+  <section id="mods">
+    <div class="wrap feature">
+      <div class="text">
+        <h2>Mods and plugins that fit your server</h2>
+        <p>Search Modrinth from the server's own page and see only what works with its version. Plugins also come from Hangar.</p>
+        <ul>
+          <li>Update one, or all of them at once</li>
+          <li>Undo update brings the old files back</li>
+          <li>Upload your own .jar files</li>
+        </ul>
+      </div>
+      <div class="showcase" data-showcase="mods">
+        <img src="assets/shots/mods.jpg" width="1380" height="830" loading="lazy" alt="Installed mods of a server with switches, one available update and an Add mods button">
+        <button type="button" hidden aria-label="Pause animation"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="backups" class="deep">
+    <div class="wrap feature flip">
+      <div class="text">
+        <h2>Backups while you sleep</h2>
+        <p>Every server is backed up at night by default. Give each one its own times and choose how many backups to keep.</p>
+        <ul>
+          <li>Restore only the world or the whole server</li>
+          <li>Planned restarts warn the players first</li>
+          <li>Backups can be opened without the application</li>
+        </ul>
+      </div>
+      <div class="showcase" data-showcase="backups">
+        <img src="assets/shots/backups.jpg" width="1380" height="830" loading="lazy" alt="The Backups tab with automatic backup times, a limit and a Back up now button">
+        <button type="button" hidden aria-label="Pause animation"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="friends">
+    <div class="wrap feature">
+      <div class="text">
+        <h2>Let friends look after their server</h2>
+        <p>Send an invite link and choose which servers a friend may control. The others stay yours.</p>
+        <ul>
+          <li>Whitelist, operators, kicks and bans</li>
+          <li>Live console with search and older logs</li>
+          <li>History shows who changed what</li>
+        </ul>
+      </div>
+      <div class="showcase" data-showcase="friends">
+        <img src="assets/shots/players.jpg" width="1380" height="830" loading="lazy" alt="The Players tab with online players, the whitelist and operators">
+        <button type="button" hidden aria-label="Pause animation"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep">
+    <div class="wrap">
+      <h2>Less to look after</h2>
+      <div class="pair">
+        <figure>
+          <div class="crop" role="img" aria-label="Server cards on the home page, some of them asleep" style="background-image:url(assets/shots/home.jpg);background-position:60% 22%"></div>
+          <figcaption><h3>Empty servers sleep</h3>When nobody plays, a server turns off and frees its memory. It stays in the server list of Minecraft, and joining wakes it up.</figcaption>
+        </figure>
+        <figure>
+          <div class="crop phone" role="img" aria-label="The application on a phone" style="background-image:url(assets/shots/phone.jpg)"></div>
+          <figcaption><h3>Works on your phone</h3>Start a server, read the console or let somebody in from the couch. There is nothing to install on the phone.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Made for a home server</h2>
+      <div class="list">
+        <div><h3>One container</h3><p>It needs neither the Docker socket nor special rights. Your worlds stay in ordinary folders.</p></div>
+        <div><h3>Bring your servers</h3><p>Copy a folder in and the import recognizes its software, version, Java and port. There is <a href="https://github.com/lucieneth/unlucky-hosting/blob/main/docs/crafty.md">a guide for Crafty</a>.</p></div>
+        <div><h3>Files in the browser</h3><p>Edit configs, upload, move, zip and unpack without another program.</p></div>
+        <div><h3>The game goes on</h3><p>Servers run in a process of their own, so a crash of the web page does not touch them.</p></div>
+        <div><h3>Addresses without ports</h3><p>With a domain in Cloudflare, every server gets its own address and players don't type a port.</p></div>
+        <div><h3>In your launcher</h3><p>Sign in from <a href="/launcher/">Unlucky Launcher</a> to manage your servers there. Play wakes a sleeping one and joins it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions" class="deep">
+    <div class="wrap faq">
+      <div>
+        <h2>Questions</h2>
+        <p style="margin-top:14px">Something else? Ask on <a href="https://discord.com/invite/gbsmnt">Discord</a> or <a href="https://github.com/lucieneth/unlucky-hosting/issues">open an issue</a>.</p>
+      </div>
+      <div>
+        <details open><summary>Can you host a server for me?</summary><p>No. Unlucky Hosting is a program that you run at home. There is nothing to buy and no account with us.</p></details>
+        <details><summary>What do I need?</summary><p>A computer with Docker and at least 4 GB of memory. It works on 64-bit Intel, AMD and ARM processors.</p></details>
+        <details><summary>Is it finished?</summary><p>Not yet. This is an early version, so keep a copy of worlds you care about somewhere else too.</p></details>
+        <details><summary>Can I open it to the internet?</summary><p>It is meant for your home network or a VPN. Players only need the ports of the Minecraft servers. To open the web page too, put it behind HTTPS first, <a href="https://github.com/lucieneth/unlucky-hosting/blob/main/docs/running.md#access-from-outside">as the guide describes</a>.</p></details>
+        <details><summary>How do I update it?</summary><p>The application says when a new version is out. Run <code>docker compose pull</code> and <code>docker compose up -d</code> when nobody plays, because the servers restart.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="download">
+    <div class="wrap">
+      <h2>Get Unlucky Hosting</h2>
+      <p>On Linux with Docker, paste this into a terminal:</p>
+      <div class="command">
+        <code tabindex="0">mkdir unlucky-hosting &amp;&amp; cd unlucky-hosting &amp;&amp; curl -fO https://raw.githubusercontent.com/lucieneth/unlucky-hosting/main/compose.yaml &amp;&amp; docker compose up -d</code>
+        <button type="button" class="button">Copy</button>
+      </div>
+      <p>Then run <code>docker compose logs</code> to see a one-time code, open port 30253 of the machine in a browser and create your account.</p>
+      <p class="fine"><span data-release>Version 0.1.0</span>. <a href="https://github.com/lucieneth/unlucky-hosting/blob/main/compose.yaml">Read the compose file</a> before you run it.</p>
+      <div class="linux">
+        <h3>Windows, macOS and TrueNAS</h3>
+        <p>Windows and macOS use Docker Desktop. On TrueNAS you paste a short YAML into a Custom App.</p>
+        <div class="actions">
+          <a class="button quiet" href="https://github.com/lucieneth/unlucky-hosting#windows-and-macos">Windows and macOS</a>
+          <a class="button quiet" href="https://github.com/lucieneth/unlucky-hosting#truenas">TrueNAS</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>Made by <a href="https://unlucky.life">Lucien</a>. Goes well with <a href="/launcher/">Unlucky Launcher</a>.</p>
+      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/lucieneth/unlucky-hosting">GitHub</a>
+      <a href="https://discord.com/invite/gbsmnt">Discord</a>
+      <a href="https://github.com/lucieneth/unlucky-hosting/blob/main/LICENSE">AGPL-3.0 License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="showcase.js"></script>
+</body>
+</html>
