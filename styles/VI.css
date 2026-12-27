@@ -129,7 +129,9 @@ body.sunset ::selection{background:#ffb2c6;color:#141c46}
 .skip:focus{top:12px}
 .icon{height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .reading-progress{position:fixed;inset:0 0 auto;height:2px;z-index:50;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#3a4da0,#ffb2c6 52%,#ffe3ec)}
-.page{width:min(880px,calc(100% - 64px));margin:0 auto;position:relative;z-index:1}
+/* --line-gap: the space on both sides of the lines under the masthead and above
+   the footer. --edge: from those two rows to the edges of the page. */
+.page{--line-gap:24px;--edge:34px;width:min(880px,calc(100% - 64px));margin:0 auto;position:relative;z-index:1}
 
 /* ---------- display type ---------- */
 
@@ -253,7 +255,7 @@ body.sunset ::selection{background:#ffb2c6;color:#141c46}
    in the chip idiom the footer controls and the cards already wear, so the bar
    holds two objects instead of two pieces of floating text, and the wordmark
    is up at a size where the face has some body to it. */
-.masthead{height:114px;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative}
+.masthead{padding:var(--edge) 0 var(--line-gap);display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative}
 /* The rule carries the scene's own ramp the full width instead of being a flat
    hairline with a 120px accent stuck on its front. */
 .masthead:before{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--hot) 0,var(--rule) 24%,var(--line) 70%,transparent)}
@@ -282,7 +284,7 @@ kbd{font:10px var(--mono);letter-spacing:0;text-transform:none;border:1px solid 
 
 /* ---------- layout ---------- */
 
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 274px;gap:56px;padding:44px 0 38px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 274px;gap:56px;padding:var(--line-gap) 0}
 .profile-column,.now-column{min-width:0}
 
 /* ---------- intro / the cover ---------- */
@@ -498,7 +500,7 @@ body.sunset .xbox-card .presence-symbol{color:#8fe3bd}
 
 /* ---------- footer ---------- */
 
-.footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0 34px;border-top:1px solid var(--line);font:10px/1.5 var(--deco);letter-spacing:.17em;text-transform:uppercase;color:var(--faint);position:relative}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:var(--line-gap) 0 var(--edge);border-top:1px solid var(--line);font:10px/1.5 var(--deco);letter-spacing:.17em;text-transform:uppercase;color:var(--faint);position:relative}
 .footer:after{content:'';position:absolute;left:0;top:-1px;width:100px;height:1px;background:linear-gradient(90deg,var(--hot),transparent)}
 .footer-dot{padding:0 9px;color:var(--rule)}
 .footer-controls{display:flex;gap:12px;align-items:center}
@@ -591,7 +593,6 @@ html.ul-hold .entrance,html.ul-hold .reveal.visible{animation-play-state:paused}
 
 /* ---------- responsive ---------- */
 
-@media(min-height:1000px) and (min-width:1000px){.masthead{height:142px}.layout{padding-top:50px;padding-bottom:46px}}
 
 @media(max-width:850px){
   .page{width:calc(100% - 48px)}
@@ -607,14 +608,13 @@ html.ul-hold .entrance,html.ul-hold .reveal.visible{animation-play-state:paused}
 }
 
 @media(max-width:650px){
-  .page{width:calc(100% - 40px);max-width:478px}
-  .masthead{height:84px}
+  .page{--line-gap:20px;--edge:24px;width:calc(100% - 40px);max-width:478px}
   .site-name{font-size:12px;gap:10px}
   .home-symbol{width:30px;height:30px;padding:8px;border-radius:9px}
   /* Label gone, so the pill is just the shortcut and wants even padding. */
   .command-trigger>span{display:none}
   .command-trigger{padding:9px}
-  .layout{grid-template-columns:1fr;gap:38px;padding-top:32px;padding-bottom:28px}
+  .layout{grid-template-columns:1fr;gap:38px}
   .eyebrow{margin-bottom:16px;letter-spacing:.42em}
   .greeting{font-size:11px;letter-spacing:.4em}
   .name{font-size:78px}
@@ -643,7 +643,7 @@ html.ul-hold .entrance,html.ul-hold .reveal.visible{animation-play-state:paused}
   .rings{height:92px;width:92px;flex-basis:92px}
   .fitness-main dt{font-size:9px}
   .fitness-main dd{font-size:12px}
-  .footer{flex-direction:column;align-items:flex-start;gap:14px;padding-block:17px 28px}
+  .footer{flex-direction:column;align-items:flex-start;gap:14px}
   .footer-controls{gap:10px}
 }
 
