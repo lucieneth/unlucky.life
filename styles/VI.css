@@ -389,7 +389,7 @@ body.sunset .launcher-card{background-image:linear-gradient(110deg,#8d6be070,#1b
 
 /* ---------- interests ---------- */
 
-.interests{margin-top:34px}
+.interests{margin-bottom:32px}
 .interest-list{display:flex;flex-wrap:wrap;gap:7px}
 .interest-list span{font:10px/1.3 var(--deco);letter-spacing:.15em;text-transform:uppercase;padding:7px 11px;border:1px solid var(--chip-line);border-radius:999px;background:var(--chip-bg);color:var(--ink-2);transition:transform .2s,border-color .2s,color .2s}
 .interest-list span:hover{transform:translateY(-2px);border-color:var(--hot);color:var(--hot)}
@@ -401,8 +401,7 @@ body.sunset .launcher-card{background-image:linear-gradient(110deg,#8d6be070,#1b
 /* ---------- now column ---------- */
 
 .now-column{padding-top:2px}
-.local-clock{padding:0 0 24px;margin-bottom:28px;border-bottom:1px solid var(--line);position:relative}
-.local-clock:after{content:'';position:absolute;left:0;bottom:-1px;width:70px;height:1px;background:linear-gradient(90deg,var(--hot),transparent)}
+.local-clock{margin-bottom:30px}
 .clock-location{display:flex;align-items:center;gap:7px;font:11px var(--deco);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .clock-location>.icon{width:12px;height:12px;color:var(--pink)}
 #localDate{margin-left:auto;font:9.5px var(--mono);letter-spacing:.04em;color:var(--faint);text-transform:none}
@@ -628,10 +627,9 @@ html.ul-hold .entrance,html.ul-hold .reveal.visible{animation-play-state:paused}
   .socials .icon{width:17px;height:17px}
   .email{font-size:11px}
   .copy-label{display:block}
-  .interests,.made{margin-top:32px}
+  .made{margin-top:32px}
   .interest-list span{font-size:10px}
   .now-column{padding-top:0}
-  .local-clock{padding-bottom:22px;margin-bottom:25px}
   .clock-time time{font-size:44px}
   .clock-location{font-size:10px}
   .live-card{padding:18px}
