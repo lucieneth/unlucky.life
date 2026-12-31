@@ -371,22 +371,23 @@ kbd{font:10px var(--mono);letter-spacing:0;text-transform:none;border:1px solid 
 
 /* ---------- things i've made ---------- */
 
-/* Keep the project list compact by placing each link beside its logo. */
-.made{margin-top:34px;container-type:inline-size}
-.made .launcher-card{min-height:108px;padding:11px 15px;justify-content:center;color:inherit;text-decoration:none;background-image:linear-gradient(110deg,#a98be04d,#5fb4dc24)}
+/* Project cards share the width of the left column. Keep the previews
+   aligned along the bottom even when one description wraps. */
+.made{margin-top:34px;container-type:inline-size;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.made .section-heading{grid-column:1/-1;margin:0}
+.made .launcher-card{padding:16px 16px 114px;color:inherit;text-decoration:none;background-image:linear-gradient(110deg,#a98be04d,#5fb4dc24)}
 body.sunset .launcher-card{background-image:linear-gradient(110deg,#8d6be070,#1b3f6aa6)}
-.launcher-card+.launcher-card{margin-top:10px}
-.launcher-copy{width:49%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px}
-.launcher-card h3 img{display:block;width:124px;max-width:100%;height:auto;filter:drop-shadow(0 3px 8px #05081f59)}
-.launcher-card .live-description{grid-column:1/-1;grid-row:2;color:var(--muted)}
-.launcher-go{grid-column:2;grid-row:1;display:inline-flex;align-items:center;gap:7px;font:700 10px/1.4 var(--deco);letter-spacing:.13em;text-transform:uppercase;color:var(--pink);transition:color .2s}
-.launcher-go .icon{width:10px;height:10px;transition:transform .25s}
-.launcher-card>.launcher-shot{position:absolute;z-index:0;left:54%;top:17px;width:258px;height:auto;border-radius:8px;box-shadow:0 0 0 1px var(--card-line),0 14px 30px #05081f73;transform:rotate(-4deg);transform-origin:0 0;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
-@container (max-width:500px){
-  .launcher-copy{width:54%}
-  .launcher-go span{display:none}
-  .launcher-go .icon{width:13px;height:13px}
-  .launcher-card>.launcher-shot{left:60%;width:236px}
+.launcher-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:51px auto;align-items:center;gap:12px}
+.launcher-card h3 img{display:block;width:136px;max-width:100%;height:auto;filter:drop-shadow(0 3px 8px #05081f59)}
+.launcher-card .live-description{grid-column:1/-1;grid-row:2;color:var(--muted);font-size:11px}
+.launcher-go{grid-column:2;grid-row:1;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--card-line);border-radius:50%;color:var(--pink);transition:color .2s}
+.launcher-go .icon{width:14px;height:14px;transition:transform .25s}
+.launcher-card>.launcher-shot{position:absolute;z-index:0;left:16px;top:calc(100% - 86px);width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 1px var(--card-line),0 14px 30px #05081f73;transform:rotate(-4deg);transform-origin:0 0;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+@container (width < 416px){
+  .made .launcher-card{padding:16px;justify-content:center;min-height:140px}
+  .launcher-copy{width:55%;grid-template-rows:auto auto;gap:10px}
+  .launcher-go{width:25px;height:25px}
+  .launcher-card>.launcher-shot{left:60%;top:18px;width:255px}
 }
 .launcher-card:hover .launcher-shot{transform:translate(-6px,-5px) rotate(-2deg)}
 .launcher-card:focus-visible{border-radius:13px}
