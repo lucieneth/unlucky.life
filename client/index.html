@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlucky Client</title>
+<meta name="description" content="Unlucky is a free, open-source Minecraft utility client for Fabric. Search your storage, preview block placement and customize your HUD.">
+<meta name="theme-color" content="#0f0a20">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unlucky Client">
+<meta property="og:description" content="A free, open-source utility client for Minecraft 26.4.1 on Fabric, built for singleplayer and anarchy servers.">
+<meta property="og:image" content="https://unlucky.life/client/assets/og.jpg">
+<meta property="og:url" content="https://unlucky.life/client/">
+<link rel="canonical" href="https://unlucky.life/client/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="preload" href="assets/fonts/monocraft-bold.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top"><img src="assets/logo.webp" width="560" height="190" alt="Unlucky Client"></a>
+  <nav aria-label="Main">
+    <a href="#only">Features</a>
+    <a href="#looks">Interface</a>
+    <a href="#modules">Modules</a>
+    <a href="#frames">FPS</a>
+    <a href="https://github.com/lucieneth/UnluckyUtilityMod">GitHub</a>
+    <a href="https://discord.com/invite/gbsmnt">Discord</a>
+  </nav>
+  <a class="button small" href="#download">Download</a>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-pin">
+      <picture>
+        <source media="(max-width: 700px)" srcset="assets/world-960.webp">
+        <img class="world" src="assets/world-1600.webp" srcset="assets/world-1600.webp 1600w, assets/world-2560.webp 2560w" sizes="110vw" width="2560" height="1369" fetchpriority="high" alt="">
+      </picture>
+      <img class="world blur" src="assets/world-blur.webp" width="640" height="342" alt="">
+      <div class="shade"></div>
+      <div class="hero-text">
+        <h1>Unlucky <br>Client</h1>
+        <p class="lead">A free, open-source Minecraft utility client for singleplayer and anarchy servers.</p>
+        <div class="actions">
+          <a class="button" data-jar href="https://github.com/lucieneth/UnluckyUtilityMod/releases/latest">Download</a>
+          <a class="button quiet" href="#only">View features</a>
+        </div>
+        <p class="fine"><span data-version>v2.9.1</span> for Minecraft 26.4.1 on Fabric.</p>
+      </div>
+      <div class="menu" role="group" aria-label="ClickGUI previews">
+        <div class="menu-controls">
+          <button type="button" aria-pressed="true" aria-controls="future-menu">Future</button>
+          <button type="button" aria-pressed="false" aria-controls="skeet-menu">Skeet</button>
+          <button class="expand" type="button" aria-label="Full screen" title="Full screen" hidden>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/>
+            </svg>
+          </button>
+        </div>
+        <figure id="future-menu" class="selected" data-clip="future">
+          <img src="clips/future.webp" width="1920" height="1080" fetchpriority="high" alt="Future ClickGUI with module categories, a block preview, the seed map and chest search">
+          <button type="button" class="switch-menu" aria-label="Show Future menu">Future ↗</button>
+        </figure>
+        <figure id="skeet-menu" data-clip="skeet">
+          <img src="clips/skeet.webp" width="1208" height="1208" alt="Skeet ClickGUI with a category sidebar and two columns of render settings">
+          <button type="button" class="switch-menu" aria-label="Show Skeet menu">Skeet ↗</button>
+        </figure>
+      </div>
+      <p class="opens">Press <kbd>Right Shift</kbd> in game to open the menu.</p>
+    </div>
+  </section>
+
+  <section class="only" id="only">
+    <div class="wrap head">
+      <h2 data-place>In-game features</h2>
+      <p class="intro">You’ll find the setting or chat command for each example below the description.</p>
+    </div>
+
+    <div class="stage">
+      <div class="stage-pin">
+
+        <article class="feat" data-name="Block preview">
+          <div class="feat-text">
+            <h3>Block placement</h3>
+            <p>When you aim at a gap between two fence posts, the preview shows how they’ll connect. It also shows which way stairs will face and where sand will land. A red block means you can’t place it there.</p>
+            <p class="how">BlockOutline <span>Placement ghost</span></p>
+          </div>
+          <figure data-clip="ghost" data-enter="drop"><img src="clips/ghost.webp" width="1920" height="1080" loading="lazy" alt="A translucent bamboo fence connects to the two posts before placement"></figure>
+        </article>
+
+        <article class="feat" data-name="Fluid preview">
+          <div class="feat-text">
+            <h3>Water and lava flow</h3>
+            <p>Aim with a full bucket to see how far the water or lava will spread. The preview covers up to 512 blocks. With Fluid consequences on, orange outlines mark blocks the flow could destroy.</p>
+            <p class="how">BlockOutline <span>Simulate fluids</span></p>
+          </div>
+          <figure data-clip="fluids" data-enter="flood"><img src="clips/fluids.webp" width="1920" height="1080" loading="lazy" alt="A lava bucket previews the flow toward torches and redstone"></figure>
+        </article>
+
+        <article class="feat" data-name="Chest manager">
+          <div class="feat-text">
+            <h3>Finding items in storage</h3>
+            <p>If you’ve forgotten where you put your totems, run the command below. ChestManager searches your saved records and shows a count above each matching chest. It counts totems inside shulker boxes too.</p>
+            <p class="how">In chat <span data-type>.cm search totem</span></p>
+          </div>
+          <figure data-clip="chests" data-enter="glow"><img src="clips/chests.webp" width="1920" height="1080" loading="lazy" alt="Four chests light up with the number of totems inside each one"></figure>
+        </article>
+
+        <article class="feat" data-name="Slice">
+          <div class="feat-text">
+            <h3>Terrain cross sections</h3>
+            <p>Slice lets you see how close a tunnel runs to a cave or a lava pool. Hold the adjust key and scroll to move the cut one block at a time. This only changes your view.</p>
+            <p class="how">Render <span>Slice</span></p>
+          </div>
+          <figure data-clip="slice" data-enter="cut"><img src="clips/slice.webp" width="1920" height="1080" loading="lazy" alt="A cut through the hill reveals a hidden room, caves, lava and an amethyst geode"></figure>
+        </article>
+
+        <article class="feat" data-name="Line">
+          <div class="feat-text">
+            <h3>Planning a jump</h3>
+            <p>Aim at the block you want to land on. If Line finds a way to reach it, you’ll see the path in green. Hold the run key to follow it, or use Freecam to plan several jumps ahead.</p>
+            <p class="how">Movement <span>Line</span></p>
+          </div>
+          <figure data-clip="line" data-enter="hop"><img src="clips/line.webp" width="1920" height="1080" loading="lazy" alt="A green path traces a series of jumps across stone pillars at sunset"></figure>
+        </article>
+
+        <article class="feat" data-name="Container memory">
+          <div class="feat-text">
+            <h3>Last known contents</h3>
+            <p>Point at a chest, barrel or shulker box to see what was inside the last time you opened it. If someone’s taken anything since then, you’ll need to open it again to update the preview.</p>
+            <p class="how">Render <span>ContainerMemory</span></p>
+          </div>
+          <figure data-clip="memory" data-enter="pop"><img src="clips/memory.webp" width="1920" height="1080" loading="lazy" alt="Looking at a closed chest displays its last recorded inventory"></figure>
+        </article>
+
+        <nav class="rail" aria-label="Featured modules"></nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="looks" id="looks">
+    <div class="wrap">
+      <h2 data-place>Menus and HUD</h2>
+      <p class="intro">Future puts each category in its own panel. Skeet keeps everything in one window. You can switch between them under Theme → ClickGUI style and keep all your settings.</p>
+      <div class="tabs" role="tablist" aria-label="Screens"></div>
+      <div class="screens">
+        <figure data-clip="future" data-tab="Future menu"><img src="clips/future.webp" width="1920" height="1080" loading="lazy" alt="Future menu with diamond matches highlighted in the 3D chest map"><figcaption>In Future, you can keep the seed map open while you search your chests.</figcaption></figure>
+        <figure data-clip="hud" data-tab="HUD editor"><img src="clips/hud.webp" width="1920" height="1080" loading="lazy" alt="The HUD editor with widgets positioned over the game at sunset"><figcaption>Press Right Ctrl to move and resize HUD widgets. Hold Ctrl while dragging to position a widget one pixel at a time.</figcaption></figure>
+        <figure data-clip="chams" data-tab="Chams"><img src="clips/chams.webp" width="1920" height="1080" loading="lazy" alt="Five players visible through the walls of a ruin with a galaxy texture"><figcaption>Chams uses a galaxy image here. You can load your own image or pick a solid color.</figcaption></figure>
+        <figure data-clip="esp" data-tab="2D ESP"><img src="clips/esp.webp" width="1920" height="1080" loading="lazy" alt="Players marked with boxes, skeletons and equipment in the ruins"><figcaption>2D ESP shows each player’s health and armor next to their outline.</figcaption></figure>
+        <figure data-clip="xray" data-tab="X-ray"><img src="clips/xray.webp" width="1920" height="1080" loading="lazy" alt="Ore veins revealed inside a hillside with X-ray"><figcaption>This X-ray preset shows ore veins. You can choose which blocks stay visible.</figcaption></figure>
+        <figure data-clip="blocks" data-tab="Live preview"><img src="clips/blocks.webp" width="896" height="504" loading="lazy" alt="The Future preview window shows an outlined block in a rotating scene"><figcaption>Drag to rotate the scene while you adjust the block outline. The Character tab shows how Chams looks on your skin.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="modules" id="modules">
+    <div class="wrap">
+      <h2 data-place>225 modules</h2>
+      <noscript><p class="intro"><a href="https://github.com/lucieneth/UnluckyUtilityMod#readme">Browse the module list on GitHub</a></p></noscript>
+      <label class="search"><span class="hidden">Search modules</span>
+        <input type="search" placeholder="Search by name or description" autocomplete="off" spellcheck="false"></label>
+      <div class="cats" role="group" aria-label="Categories"></div>
+      <p class="count" aria-live="polite"></p>
+    </div>
+    <div class="belt"></div>
+    <div class="wrap"><ul class="found" hidden></ul></div>
+  </section>
+
+  <section class="frames" id="frames">
+    <div class="wrap">
+      <h2 data-place>FPS benchmarks</h2>
+      <p class="intro">We tested each scene with Sodium alone, then enabled FastTerrain, FrameSaver and WholeFrames in Unlucky.</p>
+      <table>
+        <thead><tr><th scope="col">Scene</th><th scope="col">Sodium</th><th scope="col">With Unlucky</th><th scope="col">Gain</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Dark forest <small>32 chunks</small></th><td>569</td><td data-roll="569">1636</td><td>+188%</td></tr>
+          <tr><th scope="row">Plains <small>32 chunks</small></th><td>764</td><td data-roll="764">1556</td><td>+104%</td></tr>
+          <tr><th scope="row">Mountains <small>16 chunks</small></th><td>904</td><td data-roll="904">1442</td><td>+60%</td></tr>
+          <tr><th scope="row">Cave <small>16 chunks</small></th><td>1424</td><td data-roll="1424">1954</td><td>+37%</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">We measured FPS while standing still at 2560 × 1440 on a Ryzen 7 7800X3D and an RTX 2070 SUPER, using Vulkan with VSync off. We saw smaller gains while moving quickly.</p>
+      <p class="soon" data-until="v2.9.1">Version 2.9.1 doesn’t include the five newest performance modules. You can install them as a <a href="https://github.com/lucieneth/UnluckyPerformance/releases/latest">separate mod</a>.</p>
+    </div>
+  </section>
+
+  <section class="get" id="download">
+    <div class="wrap">
+      <img class="big-logo" src="assets/logo.webp" width="560" height="190" loading="lazy" alt="">
+      <h2 data-place>Installation</h2>
+      <a class="button big" data-jar href="https://github.com/lucieneth/UnluckyUtilityMod/releases/latest">Download <span data-version>v2.9.1</span></a>
+      <ol>
+        <li><b>Install <a href="https://fabricmc.net/use/">Fabric Loader</a></b> for Minecraft 26.4.1. You need Java 25.</li>
+        <li><b>Put both JAR files in your mods folder.</b> You’ll need Unlucky Client and <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>.</li>
+        <li><b>Launch Minecraft with Fabric.</b> Press Right Shift to open the menu and choose which modules to enable.</li>
+      </ol>
+      <div class="ask">
+        <details><summary>Can I use Unlucky on a server?</summary><p>Check the server’s rules first. Many servers ban players for using cheat clients. Unlucky has no anticheat bypass.</p></details>
+        <details><summary>How accurate are the placement previews?</summary><p>They use vanilla Minecraft rules and the terrain your client has loaded. If a server changes how blocks or fluids behave, the result can differ from the preview.</p></details>
+        <details><summary>Is Unlucky free?</summary><p>Yes. The source code is available on GitHub under CC0.</p></details>
+        <details><summary>Which version works with Minecraft 26.2?</summary><p>Use <a href="https://github.com/lucieneth/UnluckyUtilityMod/releases/tag/v2.3.1">Unlucky v2.3.1</a> for Minecraft 26.2.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="/">unlucky.life</a>
+      <a href="https://github.com/lucieneth/UnluckyUtilityMod">GitHub</a>
+      <a href="https://discord.com/invite/gbsmnt">Discord</a>
+      <a href="https://github.com/lucieneth/Capes">Capes</a>
+      <a href="/launcher/">Launcher</a>
+      <a href="https://github.com/lucieneth/UnluckyPerformance/releases/latest">Performance</a>
+      <a href="/hosting/">Hosting</a>
+    </nav>
+    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+  </div>
+</footer>
+
+<script src="modules.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -42,7 +42,7 @@
 
     <link rel="preload" href="other/fonts/gta-art-deco.woff" as="font" type="font/woff" crossorigin>
     <link rel="preload" href="other/fonts/pricedown.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" href="styles/VI.css?v=7">
+    <link rel="stylesheet" href="styles/VI.css?v=8">
     <noscript>
         <style>
             .ul-loader{display:none}
@@ -271,17 +271,27 @@
                         <div class="launcher-copy">
                             <h3><img src="images/launcher-logo.webp" alt="Unlucky Launcher" width="360" height="128"></h3>
                             <p class="live-description">A Minecraft launcher for Windows, Linux and Steam Deck.</p>
-                            <span class="launcher-go">Take a look <svg class="icon" aria-hidden="true">
+                            <span class="launcher-go"><span>Take a look</span> <svg class="icon" aria-hidden="true">
                                     <use href="#icon-arrow" />
                                 </svg></span>
                         </div>
                         <img class="launcher-shot" src="images/launcher-shot.webp" alt="" width="640" height="384">
                     </a>
+                    <a class="live-card launcher-card client-card" href="/client/">
+                        <div class="launcher-copy">
+                            <h3><img src="client/assets/logo.webp" alt="Unlucky Client" width="560" height="190"></h3>
+                            <p class="live-description">A Fabric client for singleplayer and anarchy servers.</p>
+                            <span class="launcher-go"><span>Take a look</span> <svg class="icon" aria-hidden="true">
+                                    <use href="#icon-arrow" />
+                                </svg></span>
+                        </div>
+                        <img class="launcher-shot" src="client/clips/future.webp" alt="" width="1920" height="1080">
+                    </a>
                     <a class="live-card launcher-card hosting-card" href="/hosting/">
                         <div class="launcher-copy">
                             <h3><img src="images/hosting-logo.webp" alt="Unlucky Hosting" width="360" height="135"></h3>
                             <p class="live-description">Minecraft servers for friends, on your own machine.</p>
-                            <span class="launcher-go">Take a look <svg class="icon" aria-hidden="true">
+                            <span class="launcher-go"><span>Take a look</span> <svg class="icon" aria-hidden="true">
                                     <use href="#icon-arrow" />
                                 </svg></span>
                         </div>
@@ -291,7 +301,7 @@
                         <div class="launcher-copy">
                             <h3><img src="images/plugins-logo.webp" alt="Unlucky Plugins" width="360" height="121"></h3>
                             <p class="live-description">Six small mods for Fabric servers.</p>
-                            <span class="launcher-go">Take a look <svg class="icon" aria-hidden="true">
+                            <span class="launcher-go"><span>Take a look</span> <svg class="icon" aria-hidden="true">
                                     <use href="#icon-arrow" />
                                 </svg></span>
                         </div>
@@ -430,7 +440,8 @@
         </div><label class="sr-only" for="paletteSearch">Find a link or action</label><input id="paletteSearch"
             type="search" placeholder="Where to?" autocomplete="off">
         <div class="palette-options"><a href="/launcher/"
-                data-command="unlucky launcher minecraft download">Unlucky Launcher <span>Minecraft &#8599;</span></a><a href="/hosting/"
+                data-command="unlucky launcher minecraft download">Unlucky Launcher <span>Minecraft &#8599;</span></a><a href="/client/"
+                data-command="unlucky client minecraft utility mod fabric download">Unlucky Client <span>Minecraft &#8599;</span></a><a href="/hosting/"
                 data-command="unlucky hosting minecraft server docker">Unlucky Hosting <span>Minecraft &#8599;</span></a><a href="/plugins/"
                 data-command="unlucky plugins minecraft server fabric mods">Unlucky Plugins <span>Minecraft &#8599;</span></a><a
                 href="https://github.com/lucieneth/" target="_blank" rel="noreferrer"
